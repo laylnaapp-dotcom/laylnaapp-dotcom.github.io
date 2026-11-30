@@ -1,11 +1,13 @@
 name: stock-photos
-# Downloads free-license Unsplash photos (by photo id) into a 1-day artifact, for Laylna store/ads designs.
+# Downloads free-license Unsplash photos (by photo page id) to a temporary branch, for Laylna store/ads designs.
 on:
   workflow_dispatch:
     inputs:
       ids:
-        description: Unsplash photo ids (space separated); raw ids start with photo-
+        description: Unsplash photo page ids (space separated); raw ids start with photo-
         required: true
+permissions:
+  contents: write
 jobs:
   get:
     runs-on: ubuntu-latest
@@ -17,17 +19,24 @@ jobs:
           mkdir -p ph
           for id in $IDS; do
             case "$id" in
-              photo-*) url="https://images.unsplash.com/$id?w=1400&q=88&fm=jpg" ;;
-              *) url="https://unsplash.com/photos/$id/download?force=true&w=1400" ;;
+              photo-*) raw="$id" ;;
+              *)
+                page=$(curl -sL -A "Mozilla/5.0" "https://unsplash.com/photos/$id")
+                og=$(printf '%s' "$page" | grep -o '<meta property="og:image" content="[^"]*"' | head -1 | sed 's/.*content="//;s/"$//')
+                case "$og" in
+                  https://images.unsplash.com/photo-*) raw=$(printf '%s' "$og" | sed 's#https://images.unsplash.com/##;s#?.*##') ;;
+                  *) echo "$id SKIP ${og:0:60}"; continue ;;
+                esac ;;
             esac
-            code=$(curl -sL -A "Mozilla/5.0" -o "ph/$id.jpg" -w "%{http_code}" "$url")
+            code=$(curl -sL -o "ph/$id.jpg" -w "%{http_code}" "https://images.unsplash.com/$raw?w=1200&q=82&fm=jpg")
             type=$(file -b --mime-type "ph/$id.jpg")
-            echo "$id $code $type $(stat -c %s ph/$id.jpg)"
+            echo "$id OK $raw $code $type $(stat -c %s ph/$id.jpg)"
             [ "$type" = "image/jpeg" ] || rm -f "ph/$id.jpg"
           done
-          ls -la ph
-      - uses: actions/upload-artifact@v4
-        with:
-          name: photos
-          path: ph
-          retention-days: 1
+      - name: Push to a temporary branch
+        run: |
+          cd ph
+          git init -q -b tmp-photos
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com add .
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm photos
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" tmp-photos
