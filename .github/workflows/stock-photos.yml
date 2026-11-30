@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       ids:
-        description: Unsplash photo page ids (space separated); raw ids start with photo-
+        description: Unsplash photo ids (space separated; raw ids start with photo-), or clean to delete the temporary branch
         required: true
 permissions:
   contents: write
@@ -12,7 +12,11 @@ jobs:
   get:
     runs-on: ubuntu-latest
     steps:
+      - name: Clean the temporary branch
+        if: inputs.ids == 'clean'
+        run: git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" --delete tmp-photos || true
       - name: Download
+        if: inputs.ids != 'clean'
         env:
           IDS: ${{ inputs.ids }}
         run: |
@@ -34,6 +38,7 @@ jobs:
             [ "$type" = "image/jpeg" ] || rm -f "ph/$id.jpg"
           done
       - name: Push to a temporary branch
+        if: inputs.ids != 'clean'
         run: |
           cd ph
           git init -q -b tmp-photos
