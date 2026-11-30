@@ -1,0 +1,33 @@
+name: stock-photos
+# Downloads free-license Unsplash photos (by photo id) into a 1-day artifact, for Laylna store/ads designs.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: Unsplash photo ids (space separated); raw ids start with photo-
+        required: true
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download
+        env:
+          IDS: ${{ inputs.ids }}
+        run: |
+          mkdir -p ph
+          for id in $IDS; do
+            case "$id" in
+              photo-*) url="https://images.unsplash.com/$id?w=1400&q=88&fm=jpg" ;;
+              *) url="https://unsplash.com/photos/$id/download?force=true&w=1400" ;;
+            esac
+            code=$(curl -sL -A "Mozilla/5.0" -o "ph/$id.jpg" -w "%{http_code}" "$url")
+            type=$(file -b --mime-type "ph/$id.jpg")
+            echo "$id $code $type $(stat -c %s ph/$id.jpg)"
+            [ "$type" = "image/jpeg" ] || rm -f "ph/$id.jpg"
+          done
+          ls -la ph
+      - uses: actions/upload-artifact@v4
+        with:
+          name: photos
+          path: ph
+          retention-days: 1
