@@ -14,7 +14,7 @@ jobs:
     steps:
       - name: Clean the temporary branch
         if: inputs.ids == 'clean'
-        run: git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" --delete tmp-photos || true
+        run: git init -q t && cd t && git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" --delete tmp-photos
       - name: Download
         if: inputs.ids != 'clean'
         env:
