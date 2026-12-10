@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سياسة الخصوصية · ليلنا</title>
 <meta name="description" content="سياسة الخصوصية لتطبيق ليلنا: بنجمع إيه، وبنستخدمه إزاي، وحقوقك.">
-<meta name="theme-color" content="#091540">
+<meta name="theme-color" content="#060A1F">
 <meta property="og:title" content="سياسة الخصوصية · ليلنا">
 <meta property="og:description" content="سياسة الخصوصية لتطبيق ليلنا: بنجمع إيه، وبنستخدمه إزاي، وحقوقك.">
 <meta property="og:type" content="website">
@@ -14,17 +14,20 @@
 <link rel="apple-touch-icon" href="/icon-1024.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#091540;color:#ABD2FA;font-family:'IBM Plex Sans Arabic','Noto Sans Arabic',system-ui,sans-serif}
+body{margin:0;background:#060A1F;color:#ABD2FA;font-family:'IBM Plex Sans Arabic','Noto Sans Arabic',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:#7692FF}a:hover{color:#ABD2FA}
-.top{max-width:900px;margin:0 auto;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top{max-width:900px;margin:0 auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.back{text-decoration:none;font-size:15px;color:#F2F5FF;background:#121B45;border:1px solid rgba(171,210,250,.18);border-radius:14px;padding:9px 14px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:24px;font-weight:700}
 main{max-width:900px;margin:0 auto;padding:24px 24px 64px}
-h1{margin:0 0 12px;font-size:42px;line-height:1.3;color:#fff}
-.intro{font-size:18px;line-height:1.9;margin:0 0 28px}
-.sec{background:#12247F;border-radius:18px;padding:24px 26px;margin-bottom:14px}
-.sec h2{margin:0 0 10px;font-size:21px;color:#fff}
+h1{margin:0 0 12px;font-size:42px;line-height:1.3;color:#F2F5FF}
+.intro{font-size:18px;line-height:1.9;margin:0 0 28px;padding:18px 20px;border-radius:20px;background:#0B1230;border:1px solid rgba(171,210,250,.10)}
+.sec{background:#121B45;border:1px solid rgba(171,210,250,.10);border-radius:20px;padding:22px 24px;margin-bottom:12px;counter-increment:s}
+main{counter-reset:s}
+.sec h2{margin:0 0 10px;font-size:20px;color:#F2F5FF;display:flex;align-items:center;gap:10px}
+.sec h2::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:14px;background:rgba(118,146,255,.16);color:#7692FF;font-size:13px;display:flex;align-items:center;justify-content:center}
 .sec p{margin:0;font-size:16.5px;line-height:2;white-space:pre-line}
-footer{max-width:900px;margin:0 auto;padding:16px 24px 40px;font-size:14px;color:#8FB4E0;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer{max-width:900px;margin:0 auto;padding:16px 24px 40px;font-size:14px;color:#8FA3D6;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;border-top:1px solid rgba(171,210,250,.10)}
 @media (max-width:600px){h1{font-size:32px}}
 .en{margin-top:56px;padding-top:32px;border-top:1px solid rgba(171,210,250,0.2);text-align:left}
 .jump{font-size:15px}
@@ -33,46 +36,52 @@ footer{max-width:900px;margin:0 auto;padding:16px 24px 40px;font-size:14px;color
 <body>
 <header class="top">
   <a class="brand" href="/"><svg width="40" height="40" viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="18" fill="#12247F"/><path d="M24 56 V34 a16 16 0 0 1 32 0 V56 Z" fill="#1B2CC1"/><rect x="30" y="37" width="4" height="13" rx="2" fill="#F5A524"/><rect x="38" y="29" width="4" height="21" rx="2" fill="#F5A524"/><rect x="46" y="37" width="4" height="13" rx="2" fill="#F5A524"/><rect x="20" y="59" width="40" height="3" rx="1.5" fill="#ABD2FA"/></svg><span><span style="color:#ABD2FA">ليل</span><span style="color:#F5A524">نا</span></span></a>
-  <a href="/">الرجوع للرئيسية</a>
+  <a class="back" href="/">الرجوع للرئيسية</a>
 </header>
 <main>
   <h1>سياسة الخصوصية</h1>
-  <p class="intro">بنوضّحلك إيه اللي بنجمعه وليه، وإيه اللي تقدر تتحكم فيه. آخر تحديث: ٢٠ نوفمبر ٢٠٢٦. <a class="jump" href="#en" lang="en">English</a></p>
-  <section class="sec"><h2>١. إيه البيانات اللي بنجمعها</h2><p>• بيانات الحساب: الاسم، الإيميل، الصورة، رقم الـ ID، النوع، الدولة، والاسم الشخصي والحالة الاجتماعية لو كتبتهم، وكلمة المرور (مشفّرة).
+  <p class="intro">بنوضّحلك إيه اللي بنجمعه وليه، وإيه اللي تقدر تتحكم فيه. آخر تحديث: 20 نوفمبر 2026. <a class="jump" href="#en" lang="en">English</a></p>
+  <section class="sec"><h2>1. إيه البيانات اللي بنجمعها</h2><p>• بيانات الحساب: الاسم، الإيميل، الصورة، رقم الـ ID، النوع، الدولة، والاسم الشخصي والحالة الاجتماعية لو كتبتهم، وكلمة المرور (مشفّرة).
 • لو دخلت بجوجل: الاسم والإيميل والصورة من حساب جوجل.
 • نشاطك في التطبيق: الغرف اللي دخلتها والمفضلة والرتب والشارات وعدد الدعوات، وأيام التفاعل، ومدة كلامك على المايك.
-• زيارات الملف: لما تفتح ملف حد بيظهر عنده إنك شفته (مرة في اليوم)، وإنت بتشوف مين شاف ملفك آخر ٣٠ يوم.
+• زيارات الملف: لما تفتح ملف حد بيظهر عنده إنك شفته (مرة في اليوم)، وإنت بتشوف مين شاف ملفك آخر 30 يوم.
 • آخر ظهور: آخر مرة كان التطبيق مفتوح، عشان نعرض عدد «متصل دلوقتي».
+• الاهتمامات والمزاج: الاهتمامات اللي بتختارها من القايمة، ومزاجك لو اخترته (بيتمسح لوحده بعد 6 ساعات)، واللي بتتابعهم. بنستخدمهم عشان نرشّحلك غرف وناس، ومش بنستخدم سنك ولا نوعك ولا حالتك في الترشيح.
+• الترشيحات: الغرف اللي اترشحتلك ودوست عليها، عشان نعرف الترشيح نفع ولا لأ.
 • المحتوى: الرسائل في الغرف والدردشة الخاصة، والصور اللي بترفعها.
 • الصوت والفيديو: بيتنقلوا مباشرة أثناء وجودك على المنصة أو في مكالمة، من غير تسجيل.
 • بيانات تقنية: نوع الجهاز واللغة، ورمز الإشعارات، وتقارير الأعطال وقياسات سرعة التطبيق (مدة الفتح ودخول الغرف) ورقم نسخة التطبيق، وعنوان الـ IP والدولة التقريبية بتاعته، ومنطقة الموبايل وتوقيته، وده بتشوفه إدارة التطبيق بس عشان الأمان ومنع الحسابات المخالفة.
-• البلاغات واللي اتعمل عليها من الإدارة.</p></section><section class="sec"><h2>٢. بنستخدمها في إيه</h2><p>• تشغيل حسابك والغرف والمكالمات.
+• البلاغات واللي اتعمل عليها من الإدارة.</p></section><section class="sec"><h2>2. بنستخدمها في إيه</h2><p>• تشغيل حسابك والغرف والمكالمات.
 • حماية المجتمع: مراجعة البلاغات ومنع السبام والانتحال.
 • إرسال إشعارات اخترتها من الإعدادات.
 • تحسين التطبيق وإصلاح المشاكل.
 • الرد عليك لما تتواصل معانا.
-• مفيش إعلانات في التطبيق، ومبنستخدمش بياناتك للإعلانات.</p></section><section class="sec"><h2>٣. مين بيشوف بياناتك</h2><p>• باقي المستخدمين: اسمك وصورتك ورتبتك وشاراتك ونوعك وحالتك في الغرفة. باقي الحاجات بتتحكم فيها من الخصوصية.
+• مفيش إعلانات في التطبيق، ومبنستخدمش بياناتك للإعلانات.</p></section><section class="sec"><h2>3. مين بيشوف بياناتك</h2><p>• باقي المستخدمين: اسمك وصورتك ورتبتك وشاراتك ونوعك وحالتك في الغرفة. باقي الحاجات بتتحكم فيها من الخصوصية.
+• الكارت العام: أي حد ممكن يشوف اهتماماتك ومزاجك ودولتك والغرفة اللي انت فيها دلوقتي، والحاجات المشتركة بينكم. أعداد المتابعين بتظهرلك إنت بس.
 • المتصدرين: لو كنت من الأوائل بيظهر اسمك وصورتك ورقمك (مدة الكلام أو أيام التفاعل أو زيارات الملف) لكل المستخدمين.
 • إعلانات التهنئة: لما تاخد ملف ملكي أو شارة كينج أو غرفة، اسمك ممكن يظهر في إعلان تهنئة قصير في الرئيسية.
 • الرسائل الخاصة بين طرفين بس، ومفيش حد تاني بيشوفها غير لو اتبلّغ عنها.
 • فريق الإدارة المصرح له، حسب الصلاحيات.
 • مزودو الخدمة اللي بيشغّلوا التطبيق نيابة عننا: Supabase (الحسابات والتخزين)، وLiveKit (الصوت والفيديو)، وGoogle (تسجيل الدخول بجوجل والإشعارات)، وExpo (تحديثات التطبيق).
-• مبنبيعش بياناتك لحد.</p></section><section class="sec"><h2>٤. مدة الحفظ</h2><p>• بيانات الحساب: لحد ما تحذف حسابك.
-• سجل النشاط الإداري: ٩٠ يوم.
-• زيارات الملف: بتظهر آخر ٣٠ يوم.
+• مبنبيعش بياناتك لحد.</p></section><section class="sec"><h2>4. مدة الحفظ</h2><p>• بيانات الحساب: لحد ما تحذف حسابك.
+• سجل النشاط الإداري: 90 يوم.
+• زيارات الملف: بتظهر آخر 30 يوم.
+• سجل الترشيحات: 90 يوم.
 • الدردشة الخاصة: بتتمسح لما أحد الطرفين يخرج من الغرفة.
-• بعد حذف الحساب: بنمسح بياناتك الشخصية، وممكن نحتفظ بسجلات محدودة لو القانون أو منع الإساءة بيتطلب.</p></section><section class="sec"><h2>٥. حقوقك</h2><p>• تعديل بياناتك من الملف الشخصي.
+• بعد حذف الحساب: بنمسح بياناتك الشخصية، وممكن نحتفظ بسجلات محدودة لو القانون أو منع الإساءة بيتطلب.</p></section><section class="sec"><h2>5. حقوقك</h2><p>• تعديل بياناتك من الملف الشخصي.
 • حذف حسابك من الإعدادات، «حذف حسابي»، أو من صفحة حذف الحساب على الموقع.
 • التحكم في الإشعارات ومين يشوفك ويتصل بيك.
-• تطلب نسخة من بياناتك أو توضيح، بالتواصل معانا.</p></section><section class="sec"><h2>٦. الأمان</h2><p>• كلمات المرور مشفّرة والاتصال محمي.
-• مفيش نظام آمن 100%، بس بنبذل جهدنا. ولو حصل اختراق مؤثر هنبلّغك.</p></section><section class="sec"><h2>٧. الأطفال</h2><p>• التطبيق مش موجّه لأقل من ١٨ سنة. لو عرفنا إن حساب لطفل أقل من كده هنحذفه.
-• عدم التسامح مطلقًا مع استغلال الأطفال، وأي محتوى أو تواصل جنسي أو استدراجي يخصهم بيتحظر نهائيًا وممكن يتبلّغ للجهات المختصة.</p></section><section class="sec"><h2>٨. التغييرات والتواصل</h2><p>• ممكن نعدّل السياسة دي ونبلّغك في التطبيق.
+• تطلب نسخة من بياناتك أو توضيح، بالتواصل معانا.</p></section><section class="sec"><h2>6. الأمان</h2><p>• كلمات المرور مشفّرة والاتصال محمي.
+• مفيش نظام آمن 100%، بس بنبذل جهدنا. ولو حصل اختراق مؤثر هنبلّغك.</p></section><section class="sec"><h2>7. الأطفال</h2><p>• التطبيق مش موجّه لأقل من 18 سنة. لو عرفنا إن حساب لطفل أقل من كده هنحذفه.
+• عدم التسامح مطلقًا مع استغلال الأطفال، وأي محتوى أو تواصل جنسي أو استدراجي يخصهم بيتحظر نهائيًا وممكن يتبلّغ للجهات المختصة.</p></section><section class="sec"><h2>8. التغييرات والتواصل</h2><p>• ممكن نعدّل السياسة دي ونبلّغك في التطبيق.
 • الجهة المسؤولة عن بياناتك: إدارة ليلنا.
 • للأسئلة أو طلبات الحذف: laylna.app@gmail.com</p></section><div id="en" lang="en" dir="ltr" class="en"><h1>Privacy Policy</h1><p class="intro">What we collect and why, and what you control. Last updated: November 20, 2026.</p><section class="sec"><h2>1. What data we collect</h2><p>• Account data: name, email, profile picture, ID number, gender, country, your personal name and marital status if you add them, and password (encrypted).
 • If you sign in with Google: the name, email and picture from your Google account.
 • Your activity in the app: rooms you joined, favorites, ranks, badges and invite count, your daily activity streak, and your talk time on the mic.
 • Profile visits: when you open someone&#x27;s profile they can see you visited (once a day), and you can see who visited yours in the last 30 days.
 • Last seen: the last time the app was open, to show the «online now» count.
+• Interests and mood: the interests you pick from the list, your mood if you pick one (it clears itself after 6 hours), and the people you follow. We use them to recommend rooms and people, and we never use your age, gender or status for recommendations.
+• Recommendations: the rooms recommended to you and the ones you tapped, so we know whether recommendations help.
 • Content: messages in rooms and private chats, and pictures you upload.
 • Voice and video: transmitted live while you&#x27;re on stage or in a call, without recording.
 • Technical data: device type and language, notification token, crash reports, app speed measurements (start-up and room join time) and app version, plus your IP address and its approximate country, and your phone&#x27;s region and time zone, seen only by the app management for safety and to stop abusive accounts.
@@ -82,6 +91,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 24px 40px;font-size:14px;color
 • Improving the app and fixing problems.
 • Replying to you when you contact us.
 • There are no ads in the app, and we don&#x27;t use your data for advertising.</p></section><section class="sec"><h2>3. Who sees your data</h2><p>• Other users: your name, picture, rank, badges, gender and room status. Everything else you control from privacy settings.
+• Public card: anyone can see your interests, mood, country, the room you&#x27;re in right now, and what you share in common. Follower counts are shown only to you.
 • Leaderboard: if you rank near the top, your name, picture and number (talk time, active-days streak or profile views) are shown to all users.
 • Congratulation banners: when you get a royal profile, a King badge or a room, your name may appear in a short congratulation banner on the home screen.
 • Private messages are only between the two people, and no one else sees them unless they are reported.
@@ -90,6 +100,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 24px 40px;font-size:14px;color
 • We don&#x27;t sell your data to anyone.</p></section><section class="sec"><h2>4. How long we keep it</h2><p>• Account data: until you delete your account.
 • Admin activity log: 90 days.
 • Profile visits: shown for the last 30 days.
+• Recommendation log: 90 days.
 • Private chat: deleted when either side leaves the room.
 • After account deletion: we erase your personal data, and may keep limited records if the law or abuse prevention requires it.</p></section><section class="sec"><h2>5. Your rights</h2><p>• Edit your data from your profile.
 • Delete your account from settings, «Delete my account», or from the delete-account page on our website.
@@ -101,7 +112,7 @@ footer{max-width:900px;margin:0 auto;padding:16px 24px 40px;font-size:14px;color
 • For questions or deletion requests: laylna.app@gmail.com</p></section></div>
 </main>
 <footer>
-  <span>© ٢٠٢٦ إدارة ليلنا · <a href="mailto:laylna.app@gmail.com">laylna.app@gmail.com</a></span>
+  <span>© 2026 إدارة ليلنا · <a href="mailto:laylna.app@gmail.com">laylna.app@gmail.com</a></span>
   <span><a href="/privacy/">سياسة الخصوصية</a> · <a href="/terms/">الشروط والأحكام</a> · <a href="/delete-account/">حذف الحساب</a></span>
 </footer>
 </body>
