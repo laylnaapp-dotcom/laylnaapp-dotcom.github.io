@@ -37,13 +37,15 @@ a{color:inherit}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:22px;font-weight:700}
 .nav{display:flex;gap:4px;margin-inline-start:auto}
 .nav a{text-decoration:none;color:var(--muted);font-size:15px;padding:8px 12px;border-radius:12px}
-.nav a:hover{color:var(--text);background:var(--card)}
+@media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--text);background:var(--card)}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 22px;border-radius:16px;text-decoration:none;font-weight:700;font-size:16px;transition:transform .15s,box-shadow .2s,background .2s}
-.btn:active{transform:scale(.98)}
+/* لمسة الموبايل: مفيش وميض أزرق، والضغطة سريعة (مهارة mobile-native) */
+a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:active{transform:scale(.97);transition-duration:.12s}
 .amber{background:var(--amber);color:#091540;box-shadow:0 8px 28px rgba(245,165,36,.32)}
-.amber:hover{box-shadow:0 10px 34px rgba(245,165,36,.45)}
+@media (hover:hover) and (pointer:fine){.amber:hover{box-shadow:0 10px 34px rgba(245,165,36,.45)}}
 .ghost{background:var(--card);color:var(--text);border:1px solid var(--line2)}
-.ghost:hover{background:var(--raised)}
+@media (hover:hover) and (pointer:fine){.ghost:hover{background:var(--raised)}}
 .sm{height:42px;padding:0 16px;font-size:14px;border-radius:14px}
 /* اللحظة الكبيرة */
 .hero{position:relative;padding:40px 0 64px;overflow:hidden}
@@ -84,7 +86,7 @@ h2{margin:0 0 10px;font-size:40px;line-height:1.25}
 /* كروت المميزات */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .card{padding:22px;border-radius:24px;background:var(--card);border:1px solid var(--line);transition:transform .2s,border-color .2s,background .2s}
-.card:hover{transform:translateY(-3px);border-color:var(--line2);background:#16204F}
+@media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-3px);border-color:var(--line2);background:#16204F}}
 .tile{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
 .card h3{margin:0 0 6px;font-size:18px}
 .card p{margin:0;color:var(--muted);font-size:15px;line-height:1.8}
@@ -111,7 +113,7 @@ details p{margin:0;padding:0 20px 18px;color:var(--moon);font-size:16px;line-hei
 .final h2{font-size:38px}
 footer{padding:40px 0 110px;color:var(--muted);font-size:14px}
 .foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:22px}
-.foot a{text-decoration:none;color:var(--muted)}.foot a:hover{color:var(--text)}
+.foot a{text-decoration:none;color:var(--muted)}@media (hover:hover) and (pointer:fine){.foot a:hover{color:var(--text)}}
 /* زرار التحميل الثابت تحت (موبايل) */
 .mbar{display:none}
 /* الحركة وانت بتنزل (ولو «قلّل الحركة» مفعّل مفيش حركة) */
