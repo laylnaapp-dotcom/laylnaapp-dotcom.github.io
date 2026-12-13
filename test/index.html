@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>نزّل ليلنا</title>
-<meta name="description" content="ليلنا متاح على جوجل بلاي.">
+<title>سجّل مختبر في ليلنا</title>
+<meta name="description" content="خطوتين وتنزّل ليلنا من جوجل بلاي.">
 <meta name="theme-color" content="#060A1F">
-<meta property="og:title" content="نزّل ليلنا">
-<meta property="og:description" content="ليلنا متاح على جوجل بلاي.">
+<meta property="og:title" content="سجّل مختبر في ليلنا">
+<meta property="og:description" content="خطوتين وتنزّل ليلنا من جوجل بلاي.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -45,19 +45,23 @@ h1{margin:8px 0 6px;font-size:30px;color:#F2F5FF}
 <body>
 <main>
   <a href="/" aria-label="ليلنا"><svg width="72" height="72" viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="18" fill="#12247F"/><path d="M24 56 V34 a16 16 0 0 1 32 0 V56 Z" fill="#1B2CC1"/><rect x="30" y="37" width="4" height="13" rx="2" fill="#F5A524"/><rect x="38" y="29" width="4" height="21" rx="2" fill="#F5A524"/><rect x="46" y="37" width="4" height="13" rx="2" fill="#F5A524"/><rect x="20" y="59" width="40" height="3" rx="1.5" fill="#ABD2FA"/></svg></a>
-  <h1>ليلنا بقى للكل</h1>
-  <p class="small">مش محتاج تبقى مختبر خلاص، نزّله على طول.</p>
-  <a class="btn big" id="get" href="https://play.google.com/store/apps/details?id=com.laylna.app">نزّل ليلنا من جوجل بلاي</a>
+  <h1>سجّل مختبر</h1>
+  <p class="small">بنفس حساب جوجل اللي على موبايلك، مرة واحدة بس.</p>
+  <a class="step" href="https://groups.google.com/g/laylna-testers"><span class="n">1</span>ادخل الجروب<span class="go">‹</span></a>
+  <a class="step" href="https://play.google.com/apps/testing/com.laylna.app"><span class="n">2</span>فعّل الاختبار<span class="go">‹</span></a>
+  <a class="step" id="get" href="https://play.google.com/store/apps/details?id=com.laylna.app"><span class="n">3</span>نزّل ليلنا من جوجل بلاي<span class="go">‹</span></a>
   <p class="small" id="inv" hidden></p>
+  <p class="small">بعد كده أي تحديث بيجيلك من جوجل بلاي على طول.</p>
 </main>
 <script>
+// لينك دعوة (?c=LAYLNA-123): الكود بيتحفظ لحد ما يرجع من الجروب، وزرار التنزيل بيبعته لجوجل بلاي فالدعوة بتتحسب لصاحبه
 (function () {
   var rx = /^LAYLNA-[0-9]{1,12}$/, c = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
   try { if (rx.test(c)) localStorage.setItem('laylna.inv', c); else c = localStorage.getItem('laylna.inv') || ''; } catch (e) {}
   if (!rx.test(c)) return;
   document.getElementById('get').href = 'https://play.google.com/store/apps/details?id=com.laylna.app&referrer=' + encodeURIComponent('inv=' + c);
   var n = document.getElementById('inv');
-  n.textContent = 'جاي بدعوة من صاحبك، ونزّله من الزرار ده عشان الدعوة تتحسبله.';
+  n.textContent = 'جاي بدعوة من صاحبك، ونزّله من الزرار 3 عشان الدعوة تتحسبله.';
   n.hidden = false;
 })();
 </script>
