@@ -63,8 +63,14 @@ if(look&&$('.nm',look)){var B=$('.fb',look),F=$('.ff',look),nm=$('.nm',look),out
  $$('.pick button',look).forEach(function(p){p.addEventListener('click',function(){$$('.pick button',look).forEach(function(o){o.setAttribute('aria-pressed',o===p)});B.src='/img/f-'+p.dataset.f+'-b.webp';F.src='/img/f-'+p.dataset.f+'-f.webp'})});
  nm.addEventListener('input',function(){out.textContent=nm.value.trim()||'ليلى'})}
 
-/* صفحة الدعوة */
-var code=$('#code'),op=$('#open');
-if(code&&c){code.textContent=c;code.hidden=false}
-if(op)op.addEventListener('click',function(e){if(!c||ios)return;e.preventDefault();var back=location.origin+'/i/?c='+encodeURIComponent(c);location.href='intent://invite?c='+c+'#Intent;scheme=laylna;package=com.laylna.app;S.browser_fallback_url='+encodeURIComponent(back)+';end'});
+/* صفحات اللينكات: غرفة، دعوة، لحظة */
+var go=$('[data-go]');
+if(go){var kind=go.dataset.go,id=(q.get('id')||location.pathname.split('/')[2]||'').replace(/[^0-9]/g,'').slice(0,12),what=kind=='r'?'room':kind=='m'?'moment':'invite',enter=$('[data-enter]'),have=$('[data-have]');
+ var ref2=[ref,id&&kind!='i'?what+'='+id:''].filter(Boolean).join('&'),store=STORE+'&referrer='+encodeURIComponent(ref2),deep=what+(id&&kind!='i'?'/'+id:'')+(c?'?c='+c:'');
+ var android=/Android/.test(ua),inapp=/FBAN|FBAV|FB_IAB|Instagram|musical_ly|BytedanceWebview|Snapchat|Line\//.test(ua);
+ if(!ios)enter.href=android&&!inapp&&kind!='i'?'intent://'+deep+'#Intent;scheme=laylna;package=com.laylna.app;S.browser_fallback_url='+encodeURIComponent(store)+';end':store;
+ if(android&&(inapp||kind=='i')){have.hidden=false;$('a',have).href=inapp?'laylna://'+deep:'intent://'+deep+'#Intent;scheme=laylna;package=com.laylna.app;S.browser_fallback_url='+encodeURIComponent(store)+';end'}
+ var ask2=function(fn,body){return fetch(LY[0]+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:LY[1],'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.ok?r.json():null})};
+ var room2=function(r){var t=$('[data-title]'),l=$('[data-live]');if(!r||!t)return;t.textContent=r.title;if(r.n>0){$('span',l).textContent=r.n+(r.n==1?' هنا مستني حد':' هنا دلوقتي');l.hidden=false}};
+ if(window.LY)ask2('link_card',{p_room:kind=='r'&&id?+id:null,p_code:c||null}).then(function(x){if(!x)return;var b=$('[data-by]');if(x.by){$('b',b).textContent=x.by;b.hidden=false}if(x.room)room2(x.room);else if(kind!='m')return ask2('login_live',{}).then(room2)}).catch(function(){})}
 })();
